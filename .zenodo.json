@@ -1,0 +1,32 @@
+{
+  "title": "Cerny Quadratic Reset Bounds for Eulerian and Rank-Two Synchronizing Automata and Universal Cubic Bound",
+  "upload_type": "software",
+  "description": "<p>Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) proving Jan Cerny's (n - 1)^2 synchronizing word bound for all Eulerian (degree-balanced) synchronizing DFAs and all synchronizing DFAs admitting a letter of image rank at most 2, together with a universal cubic reset bound (n - 2) * C(n, 2) + 1.</p>",
+  "creators": [
+    {
+      "name": "Voskresenskii, Aleksei",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0001-8385-9704"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Cerny conjecture",
+    "synchronizing automata",
+    "Eulerian DFA",
+    "protocol recovery"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25601139",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/patators-commits/cerny-synchronizing-eulerian-rank-two",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

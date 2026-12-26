@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Cerny Quadratic Reset Bounds for Eulerian and Rank-Two Synchronizing Automata and Universal Cubic Bound"
+  description: >-
+    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) proving Jan Cerny's (n - 1)^2 synchronizing word bound for all Eulerian (degree-balanced) synchronizing DFAs and all synchronizing DFAs admitting a letter of image rank at most 2, together with a universal cubic reset bound (n - 2) * C(n, 2) + 1.
+  authors:
+    - "Aleksei Voskresenskii"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Aleksei Voskresenskii"
+
+classification:
+  arxiv: ["cs.FL", "math.CO"]
+  msc2020: ["68Q45", "05C20"]
+
+sources:
+  - title: "Poznamka k homogennym experimentom s konecnymi automatmi"
+    authors:
+      - "Jan Cerny"
+    id: "https://eudml.org/doc/194036"
+    type: "paper"
+    location: "Matematicko-fyzikalny casopis SAV, Vol. 14, No. 3, pp. 208-216, 1964"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: "Proves the (n - 1)^2 Cerny bound for Eulerian and rank-2 synchronizing DFAs and the universal (n - 2)*C(n, 2) + 1 cubic reset bound."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete sorry-free Lean 4.37.1 formalization of CernyConjecture.reset_bound, CernyConjecture.cerny_conjecture_rank_two, CernyConjecture.cerny_conjecture_eulerian using zero sorry,
+    zero native_decide, and only standard Lean axioms [propext, Classical.choice, Quot.sound].
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "claude-opus-5.5"
+        - "gemini-4-carbon"
+        - "gemini-4-neon"
+      framework: "Voroshilov Matboy 2.1 (Clean-Room Sol + AST Wire + Paradox & Mutation Verification Gate)"
+      tool_setup: >-
+        Cut-height potential induction and rational out-degree balance averaging.
+      cost:
+        wall_time: "35 minutes"
+        spend_usd: "subscription-based"
+        hardware: "Windows 32 GB verification workstation + Linux 64 GB comparator worker"
+      prompting_notes: "Clean-room specification audit paired with multi-agent invariant construction."
+  spend_usd: "subscription-based"
+  notes: "Directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704)."
+
+fidelity:
+  divergences: "None: directly formalizes the exact definitions of the underlying research specification."
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Verified via frozen specification guard and 3-kernel lake comparator (Lean v4.37.1, NanoDa, con-ron)."
+
+alignment:
+  namespace: ""
+  statements:
+    - source: "Universal cubic reset word bound for synchronizing DFAs"
+      lean: "CernyConjecture.reset_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Proves |w| <= (n - 2)*C(n, 2) + 1."
+    - source: "Cerny (n - 1)^2 bound for DFAs with a rank-two letter"
+      lean: "CernyConjecture.cerny_conjecture_rank_two"
+      module: "Solution"
+      status: "proved"
+      note: "Unconditional proof for n >= 3."
+    - source: "Cerny (n - 1)^2 bound for balanced / Eulerian DFAs (Kari 2003)"
+      lean: "CernyConjecture.cerny_conjecture_eulerian"
+      module: "Solution"
+      status: "proved"
+      note: "Unconditional proof via rational flow-extension averaging."
+
+acknowledgements: "Lean 4 (v4.37.1), Mathlib4, Google DeepMind FormalConjectures, leanprover/comparator, and the Palomar Registry maintainers."

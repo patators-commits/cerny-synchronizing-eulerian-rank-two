@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CernyConjecture.reset_bound",
+    "CernyConjecture.cerny_conjecture_rank_two",
+    "CernyConjecture.cerny_conjecture_eulerian"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
