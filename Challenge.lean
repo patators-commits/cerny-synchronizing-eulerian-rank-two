@@ -5,6 +5,7 @@ public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Data.Nat.Choose.Basic
 public import Mathlib.Data.Rat.Defs
+public import Mathlib.Tactic
 
 @[expose] public section
 
