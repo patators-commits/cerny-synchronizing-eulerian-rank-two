@@ -31,7 +31,6 @@ theorem reset_bound {α σ : Type} [Fintype σ]
 
 theorem cerny_conjecture_rank_two {α σ : Type} [Fintype σ]
     (M : DFA α σ) (hM : M.IsSynchronizing)
-    (hn : 3 ≤ Fintype.card σ)
     (hr : ∃ (a : α) (x y : σ), ∀ q : σ,
       M.step q a = x ∨ M.step q a = y) :
     ∃ w : List α, M.IsSynchronizingWord w ∧

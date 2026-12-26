@@ -78,7 +78,7 @@ alignment:
       lean: "CernyConjecture.cerny_conjecture_rank_two"
       module: "Solution"
       status: "proved"
-      note: "Unconditional proof for n >= 3."
+      note: "Unconditional proof across all finite state counts."
     - source: "Cerny (n - 1)^2 bound for balanced / Eulerian DFAs (Kari 2003)"
       lean: "CernyConjecture.cerny_conjecture_eulerian"
       module: "Solution"
