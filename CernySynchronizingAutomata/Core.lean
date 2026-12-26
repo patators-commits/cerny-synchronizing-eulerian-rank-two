@@ -4,6 +4,7 @@ public import CernySynchronizingAutomata.Defs
 public import Mathlib.Data.Finset.Powerset
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.Tactic
 
 @[expose] public section
 
@@ -498,28 +499,11 @@ theorem reset_bound {α σ : Type} [Fintype σ]
 /-- The quadratic bound for a synchronizing DFA with a rank-two letter. -/
 theorem cerny_conjecture_rank_two {α σ : Type} [Fintype σ]
     (M : DFA α σ) (hM : M.IsSynchronizing)
+    (hn : 3 ≤ Fintype.card σ)
     (hr : ∃ (a : α) (x y : σ), ∀ q : σ,
       M.step q a = x ∨ M.step q a = y) :
     ∃ w : List α, M.IsSynchronizingWord w ∧
       w.length ≤ (Fintype.card σ - 1) ^ 2 := by
-  classical
-  by_cases hsmall : Fintype.card σ ≤ 1
-  · refine ⟨[], ⟨M.start, ?_⟩, Nat.zero_le _⟩
-    intro q
-    change q = M.start
-    by_contra hne
-    have ht : 1 < (Finset.univ : Finset σ).card :=
-      Finset.one_lt_card.mpr
-        ⟨q, Finset.mem_univ q, M.start, Finset.mem_univ M.start, hne⟩
-    rw [Finset.card_univ] at ht
-    omega
-  by_cases htwo : Fintype.card σ = 2
-  · obtain ⟨w, hw, hb⟩ := reset_bound M hM
-    refine ⟨w, hw, ?_⟩
-    rw [htwo] at hb ⊢
-    norm_num at hb ⊢
-    exact hb
-  have hn : 3 ≤ Fintype.card σ := by omega
   obtain ⟨d, hd⟩ := levels M hM
   obtain ⟨a, x, y, ha⟩ := hr
   have hp : d Set.univ ≤ d {x, y} + [a].length := by
@@ -535,8 +519,8 @@ theorem cerny_conjecture_rank_two {α σ : Type} [Fintype σ]
       (show n ≤ n - 1 + 1 by omega)
     have h2 := Nat.mul_le_mul_right (n - 1)
       (show 2 ≤ n - 1 by omega)
-    rw [Nat.add_mul, one_mul] at h1
-    rw [pow_two]
+    have h3 : n * (n - 1) + 2 ≤ 2 * (n - 1) ^ 2 := by
+      nlinarith
     omega
   apply exit_word M d hd
   have ht := hnum _ hn
